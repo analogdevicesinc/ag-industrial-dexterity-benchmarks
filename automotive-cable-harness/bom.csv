@@ -1,0 +1,23 @@
+Quantity,Part Name,Description,Supplier Part Number,Notes
+43,M4x16mm Bolts,M4x16mm pan head phillips screw,92005A223,
+43,M4 Nuts,M4 lock nut,90576A103,
+40,Self-Tapping Screws,M4x14mm plastic self-tapping screw,90380A378,Phillips head
+4,M4 Standoffs,50mm M4 threaded standoff,95947A551,female-female
+9,Rubber Bumper Feet,M4 bolt-through rubber feet,9540K777,
+1,Top Panel,500x250mm acrylic plate with holes,N/A,Fabricated from 6mm thick matte white acrylic; see panels.dxf
+1,Mid Panel,200x200mm acrylic plate with holes,N/A,Fabricated from 6mm thick matte white acrylic; see panels.dxf
+1,Base Panel,500x500mm acrylic plate with holes,N/A,Fabricated from 6mm thick matte white acrylic; see panels.dxf
+2,Main Connector Kit (6-wire),6-wire connector kit (plug + receptacle + crimps + wedgelocks),AT6PS-CKIT,
+6,Aux Connector Kit (2-wire),2-wire connector kit (plug + receptacle + crimps + wedgelocks),AT2PS-CKIT,Receptacle side replaced by AT06-2S-LED1201
+6,Aux LED Receptacle (2-wire),2-wire LED-equipped receptacle; LED illuminates on successful connection,AT06-2S-LED1201,One per aux connector mounting location
+1,18 AWG Stranded Wire,3m Red 18 AWG stranded wire for cable harness fabrication,N/A,6 wires x 500mm each (3 per harness x 2 harnesses)
+1,18 AWG Stranded Wire,3m Black 18 AWG stranded wire for cable harness fabrication,N/A,6 wires x 500mm each (3 per harness x 2 harnesses)
+5,Bungee Cable Retention,Bungee cord cable retention clips,ER.5-E4-X,
+4,Corner Wall,3D Print - Corner wall mounting brackets,N/A,See corner_wall.3mf - print in PLA
+2,Plain Wall,3D Print - Plain wall mounting brackets,N/A,See plain_wall.3mf - print in PLA
+1,Pass Through Wall,3D Print - Pass-through wall with cable opening,N/A,See pt_wall.3mf - print in PLA
+1,Connector Mount Wall,3D Print - Wall with connector mounting provisions,N/A,See connect_wall.3mf - print in PLA
+6,2-Wire Connector Mount Base,3D Print - Mounting base for 2-wire connectors,N/A,See 2-pin-housing.3mf - print in PLA
+6,2-Wire Connector Mount Cover,3D Print - Mounting cover for 2-wire connectors,N/A,See 2-pin-retention.3mf - print in PLA
+2,6-Wire Connector Mount Base,3D Print - Mounting base for 6-wire connectors,N/A,See 6-pin-housing.3mf - print in PLA
+2,6-Wire Connector Mount Cover,3D Print - Mounting cover for 6-wire connectors,N/A,See 6-pin-retention.3mf - print in PLA

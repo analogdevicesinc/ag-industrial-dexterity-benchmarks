@@ -1,0 +1,40 @@
+% ── Font (XeLaTeX / tectonic) ──────────────────────────────────────────────
+\usepackage{fontspec}
+\setmainfont{Barlow}[
+  BoldFont       = {Barlow Bold},
+  ItalicFont     = {Barlow Italic},
+  BoldItalicFont = {Barlow Bold Italic}
+]
+
+% ── Graphics ────────────────────────────────────────────────────────────────
+\usepackage{graphicx}
+
+% ── Page geometry (load before fancyhdr) ────────────────────────────────────
+\usepackage[
+  top=2.5cm,
+  headheight=1.2cm,
+  headsep=0.5cm,
+  bottom=2.5cm,
+  left=2.54cm,
+  right=2.54cm
+]{geometry}
+
+% ── Logo path ───────────────────────────────────────────────────────────────
+\newcommand{\companylogo}{ci/logo.png}
+
+% ── Headers and footers ─────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\includegraphics[height=0.9cm]{\companylogo}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Apply to first page too (pandoc's \maketitle resets pagestyle to plain)
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[R]{\includegraphics[height=0.9cm]{\companylogo}}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+}

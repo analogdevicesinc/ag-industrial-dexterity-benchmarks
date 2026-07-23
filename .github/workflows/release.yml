@@ -1,0 +1,155 @@
+name: Release
+
+# ── Triggers ──────────────────────────────────────────────────────────────────
+# Fires automatically on version tags (e.g. v1.2.3) and can also be kicked off
+# manually via the GitHub UI with an optional tag name and pre-release flag.
+on:
+  push:
+    tags:
+      - "v*"
+
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Version to use for this release"
+        type: string
+        required: true
+        default: "v0.0.0-test"
+      prerelease:
+        description: "Mark as pre-release"
+        type: boolean
+        default: true
+
+# ── Permissions ───────────────────────────────────────────────────────────────
+# contents:write is required by softprops/action-gh-release to create releases
+# and upload assets.
+permissions:
+  contents: write
+
+# ── Jobs ──────────────────────────────────────────────────────────────────────
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    env:
+      # Resolve the version from either the pushed tag or the manual input.
+      VERSION: ${{ inputs.tag_name || github.ref_name }}
+
+    steps:
+      # ── LFS Cache ───────────────────────────────────────────────────────────
+      # Prime the LFS object cache before checkout so that large binaries are
+      # pulled from cache rather than re-downloaded from the LFS server on every
+      # run.  The key is scoped to the .gitattributes content hash (which
+      # controls which files are tracked) and the current ref so that a new tag
+      # always gets a fresh prime while the warm restore-keys provide a fallback.
+      - name: Cache LFS objects
+        uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles('.gitattributes') }}-${{ github.ref_name }}
+          restore-keys: |
+            lfs-${{ hashFiles('.gitattributes') }}-
+            lfs-
+
+      # ── Checkout ────────────────────────────────────────────────────────────
+      # Full history (fetch-depth: 0) is needed so that action-gh-release can
+      # generate accurate release notes from the commit log.  LFS pointers are
+      # resolved automatically by setting lfs: true.
+      - name: Checkout with LFS
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 0
+
+      # ── PDF Toolchain ────────────────────────────────────────────────────────
+      # Install pandoc directly from the upstream GitHub release rather than via
+      # apt, because the apt package lags significantly behind upstream and is
+      # often several major versions out of date.
+      - name: Install pandoc
+        run: |
+          curl -sSL "https://github.com/jgm/pandoc/releases/download/3.6.4/pandoc-3.6.4-linux-amd64.tar.gz" \
+            | tar -xz --strip-components=1 -C /usr/local
+
+      # Tectonic is a self-contained, modern TeX engine that pandoc will use as
+      # the --pdf-engine.  The setup action handles downloading the binary and
+      # adding it to PATH.
+      - name: Install tectonic
+        uses: wtfjoke/setup-tectonic@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Barlow is the branded typeface used in all PDF output via ci/header.tex.
+      # Google Fonts distributes it as a zip archive; we unpack it into the
+      # system font directory and refresh the font cache so tectonic/fontspec
+      # can resolve "Barlow" by name at build time.
+      - name: Install Barlow font
+        run: |
+          curl -sSL "https://fonts.google.com/download?family=Barlow" -o /tmp/barlow.zip
+          sudo mkdir -p /usr/local/share/fonts/barlow
+          sudo unzip -o /tmp/barlow.zip -d /usr/local/share/fonts/barlow/
+          sudo fc-cache -fv
+
+      # ── Build Release Packages ───────────────────────────────────────────────
+      # For each benchmark directory:
+      #   1. Copy the source tree into dist/ so we never mutate tracked files.
+      #   2. Convert every Markdown file to PDF via pandoc + tectonic.
+      #   3. Zip the directory and place the archive under releases/.
+      - name: Build release packages
+        run: |
+          set -euo pipefail
+
+          BENCHMARKS=(
+            "datacenter-cable-manipulation"
+            "automotive-cable-harness"
+            "gearbox-assembly"
+          )
+
+          mkdir -p dist releases
+
+          for bench in "${BENCHMARKS[@]}"; do
+            echo "──────────────────────────────────────────"
+            echo "Processing benchmark: ${bench}"
+            echo "──────────────────────────────────────────"
+
+            # Stage a working copy so originals stay clean
+            cp -r "${bench}" "dist/${bench}"
+
+            # Convert every Markdown file in the staged copy to PDF
+            while IFS= read -r mdfile; do
+              dir=$(dirname "${mdfile}")
+              pdffile="${mdfile%.md}.pdf"
+
+              echo "  → Converting ${mdfile} to ${pdffile}"
+
+              pandoc "${mdfile}" \
+                --pdf-engine=tectonic \
+                --resource-path=".:${dir}" \
+                -H ci/header.tex \
+                -V colorlinks=true \
+                -V linkcolor=blue \
+                -o "${pdffile}"
+            done < <(find "dist/${bench}" -name "*.md")
+
+            # Package the benchmark directory into a versioned zip archive
+            echo "  → Zipping dist/${bench}/ → releases/${bench}-${VERSION}.zip"
+            (cd dist && zip -r "../releases/${bench}-${VERSION}.zip" "${bench}/")
+
+            echo "  ✓ Done: ${bench}"
+          done
+
+          echo ""
+          echo "All packages built successfully:"
+          ls -lh releases/
+
+      # ── Publish Release ──────────────────────────────────────────────────────
+      # Upload the zip archives to a new (or existing) GitHub Release.
+      # generate_release_notes pulls in commit messages automatically, and
+      # make_latest ensures the new release is marked as the latest stable one.
+      - name: Publish release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ inputs.tag_name || github.ref_name }}
+          prerelease: ${{ inputs.prerelease || false }}
+          generate_release_notes: true
+          make_latest: ${{ inputs.prerelease != 'true' }}
+          files: releases/*.zip
