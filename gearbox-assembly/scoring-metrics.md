@@ -6,18 +6,18 @@ Ring Frame
 Cap
 Carrier Base TL
 Carrier Cap TL
-3x 7mm Planet Gear
+3x Planet Gear TL
 Sun Gear
 NEMA 17 Stepper Motor
 ## Starting State:
-Ring Frame right-side up in Mount + Cap Holder
-Cap right-side up in Mount + Cap Holder
+Ring Frame right-side up in Frame Cap Holder
+Cap right-side up in Frame Cap Holder
 Carrier Base TL right-side up in Carrier Holder
 Carrier Cap TL right-side up in Carrier Holder
-3x 7mm Planet Gears right-side up in Gear Holder
-Sun Gear right-side up in Sun + Bolt Holder
-5x M3x12mm bolts upright in Sun + Bolt Holder
-4x M3x8mm bolts upright in Sun + Bolt Holder
+3x Planet Gear TL right-side up in Gear Holder
+Sun Gear right-side up in Sun Bolt Holder
+5x M3x12mm bolts upright in Sun Bolt Holder
+4x M3x8mm bolts upright in Sun Bolt Holder
 Stepper Motor right-side up in Stepper Holder
 
 ![Starting state (top)](media/assembly/images/00-start-state-board-top.jpg)
@@ -26,7 +26,7 @@ Stepper Motor right-side up in Stepper Holder
 ## Process:
 Place Ring Frame onto Stepper Motor
 Align mounting holes
-Insert 4x M3x8mm from Sun + Bolt Holder into Ring Frame mounting holes
+Insert 4x M3x8mm from Sun Bolt Holder into Ring Frame mounting holes
 Tighten bolts to rigidly fix Ring Frame to Stepper Motor -> Ring Frame Assembly
 
 ![Ring Frame on stepper](media/assembly/images/01-frame-stepper.jpg)

@@ -34,10 +34,10 @@ All gearbox parts should be printed in the second color (non-white) filament.
 All part holders should be printed in white filament.
 | Holder | Part | Possible Orientations | Notes | Image |
 | --- | --- | --- | --- | --- |
-| Frame + Cap | Ring Frame | Right-side up |  | ![Frame + Cap](media/board-parts/Frame%20+%20Cap%20Holder.jpg) |
-| Frame + Cap | Cap | Right-side up |  |  |
-| Ring + Base | Ring | Right-side up | Symmetrical part, no top or bottom side | ![Ring + Base](media/board-parts/Ring%20+%20Base%20Holder.jpg) |
-| Ring + Base | Ring Base | Right-side up |  |  |
+| Frame Cap Holder | Ring Frame | Right-side up |  | ![Frame Cap Holder](media/board-parts/frame-cap-holder.jpg) |
+| Frame Cap Holder | Cap | Right-side up |  |  |
+| Ring Base Holder | Ring | Right-side up | Symmetrical part, no top or bottom side | ![Ring Base Holder](media/board-parts/ring-base-holder.jpg) |
+| Ring Base Holder | Ring Base | Right-side up |  |  |
 | Stepper Holder | Stepper Motor | Right-side up |  | ![Stepper Holder](media/board-parts/stepper-holder.jpg) |
 | Stepper Holder | Stepper Motor | Up-side down | Motor shaft protrudes through bottom of board by 10mm |  |
 | Gear Holder | 3x Planet Gear TL or 3x Planet Gear BT | Right-side up | Symmetrical part, no top or bottom side | ![Gear Holder](media/board-parts/gear-holder.jpg) |
@@ -53,12 +53,12 @@ All part holders should be printed in white filament.
 | Carrier Holder | Carrier Base BT | Right-side up |  |  |
 | Carrier Holder | Carrier Base BT | Up-side down |  |  |
 | Carrier Holder | Carrier Cap BT | Right-side up |  |  |
-| Sun + Bolt Holder | Sun Gear | Right-side up |  | ![Sun + Bolt Holder](media/board-parts/Sun%20+%20Bolt%20Holder.jpg) |
-| Sun + Bolt Holder | Sun Gear | On side |  |  |
-| Sun + Bolt Holder | 5x M3x12mm bolts | Right-side  up |  |  |
-| Sun + Bolt Holder | 5x M3x12mm bolts | In Bin |  |  |
-| Sun + Bolt Holder | 4x M3x8mm bolts | Right-side up |  |  |
-| Sun + Bolt Holder | 4x M3x8mm bolts | In Bin |  |  |
+| Sun Bolt Holder | Sun Gear | Right-side up |  | ![Sun Bolt Holder](media/board-parts/sun-bolt-holder.jpg) |
+| Sun Bolt Holder | Sun Gear | On side |  |  |
+| Sun Bolt Holder | 5x M3x12mm bolts | Right-side  up |  |  |
+| Sun Bolt Holder | 5x M3x12mm bolts | In Bin |  |  |
+| Sun Bolt Holder | 4x M3x8mm bolts | Right-side up |  |  |
+| Sun Bolt Holder | 4x M3x8mm bolts | In Bin |  |  |
 
 ## Assemblies
 | Assembly | Part | Notes |
