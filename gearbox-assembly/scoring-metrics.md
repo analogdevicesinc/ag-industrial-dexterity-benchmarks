@@ -1,4 +1,4 @@
-# NIST Gearbox Scorecard
+# Gearbox Assembly Scorecard
 
 # Config 1: Simple
 ## Parts:
