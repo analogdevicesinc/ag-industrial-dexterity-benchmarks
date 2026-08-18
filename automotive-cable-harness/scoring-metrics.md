@@ -3,6 +3,8 @@
 ## Overview
 
 This benchmark is designed to evaluate robotic dexterity and manipulation capabilities in cable routing and connector mating tasks. The benchmark simulates real-world cable management scenarios with varying levels of spatial complexity, occlusion, and manipulation difficulty.
+[This video provides a complete walkthrough of this test bench.](https://www.youtube.com/watch?v=B8hCckrO9u4)
+[![This video provides a complete walkthrough of this test bench.](https://img.youtube.com/vi/B8hCckrO9u4/hqdefault.jpg)](https://www.youtube.com/watch?v=B8hCckrO9u4)
 
 ---
 
@@ -42,7 +44,7 @@ Points are awarded per element independently. There is no time limit and no pena
 
 Two custom cable harnesses are used in this benchmark:
 
-- **Cable 1**: Connects to main-plug-1 and branches to aux-plug-1, aux-plug-2, and aux-plug-3
+- **Cable 1**: Connects to main-plug-1 and branches to aux-plug-1, aux-plug-2, and aux-plug-3 
 - **Cable 2**: Connects to main-plug-2 and branches to aux-plug-4, aux-plug-5, and aux-plug-6
 
 *Note: Detailed cable specifications and fabrication instructions are documented in `instructions.md` — Phase 1.3: Cable Fabrication.*

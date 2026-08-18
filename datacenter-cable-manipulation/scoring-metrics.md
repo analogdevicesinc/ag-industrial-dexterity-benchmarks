@@ -12,6 +12,8 @@ For clarity and ease of task definition, ports are labeled according to the lett
 
 ## Task 1: Ethernet Cable Port Swap (A1 → A2)
 
+[Video example](https://www.youtube.com/watch?v=2w-9eWTOvnk)
+
 ### Parts:
 - 1x Ethernet cable (RJ45 connectors)
 
@@ -51,6 +53,8 @@ For clarity and ease of task definition, ports are labeled according to the lett
 
 
 ## Task 2: SC Simplex Fiber Cable Port Swap (A5 → A6)
+
+[Video example](https://www.youtube.com/watch?v=ka6x6I4cL5c)
 
 ### Parts:
 - 1x SC Simplex to LC fiber cable
@@ -92,6 +96,8 @@ For clarity and ease of task definition, ports are labeled according to the lett
 
 ## Task 3: LC Duplex Fiber Cable Port Swap (A9 → A10)
 
+[Video example](https://www.youtube.com/watch?v=ntWHFqFhbnU)
+
 ### Parts:
 - 1x LC Duplex fiber cable
 
@@ -132,6 +138,8 @@ For clarity and ease of task definition, ports are labeled according to the lett
 
 
 ## Task 4: SC Simplex Fiber Cable Maintenance
+
+[Video example](https://www.youtube.com/watch?v=YrKsBsw_gkU)
 
 ### Parts:
 - 1x SC Simplex to LC fiber cable (pre-connected)
